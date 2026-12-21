@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>BNY logo (original artwork, stencil style)</title>
+  <!-- coin -->
+  <circle cx="256" cy="256" r="246" fill="#141414"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#f2efe8" stroke-width="10"
+          stroke-dasharray="352.4 12" stroke-dashoffset="176"/>
+  <!-- red spray drips, hanging from the letter -->
+  <g fill="#d7263d">
+    <path d="M196 384 h18 v56 a9 9 0 0 1 -18 0 z"/>
+    <path d="M248 384 h12 v28 a6 6 0 0 1 -12 0 z"/>
+    <path d="M298 380 h16 v72 a8 8 0 0 1 -16 0 z"/>
+  </g>
+  <!-- stencil B: outer shape with two counters (evenodd) -->
+  <path fill="#f2efe8" fill-rule="evenodd"
+        d="M168 120 H284 C326 120 350 144 350 182 C350 208 338 228 316 240 C348 250 368 274 368 312 C368 360 336 392 288 392 H168 Z
+           M228 166 H280 C296 166 304 174 304 188 C304 202 296 212 280 212 H228 Z
+           M228 268 H284 C304 268 314 282 314 304 C314 328 302 346 284 346 H228 Z"/>
+  <!-- stencil bridges: cuts through the stem that hold each counter island -->
+  <g fill="#141414">
+    <rect x="160" y="184" width="72" height="10"/>
+    <rect x="160" y="302" width="72" height="10"/>
+  </g>
+</svg>

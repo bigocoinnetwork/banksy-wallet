@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "default": "testnet",
+  "networks": [
+    {
+      "id": "testnet",
+      "label": "Testnet",
+      "description": "Test BNY with no value. For trying everything safely.",
+      "node": ""
+    },
+    {
+      "id": "mainnet",
+      "label": "Mainnet",
+      "description": "Real BNY. Use it after the public launch.",
+      "node": ""
+    }
+  ],
+  "desktopDownload": "https://github.com/bigocoinnetwork/banksy/releases/latest/download/banksy-windows-x64.zip"
+}
