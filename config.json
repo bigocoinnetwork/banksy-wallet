@@ -15,5 +15,12 @@
       "node": "https://banksyd-production.up.railway.app"
     }
   ],
-  "desktopDownload": "https://github.com/bigocoinnetwork/banksy-wallet/releases/latest/download/Banksy-Wallet-Setup.exe"
+  "desktopDownload": "https://github.com/bigocoinnetwork/banksy-wallet/releases/latest/download/Banksy-Wallet-Setup.exe",
+  "sale": {
+    "api": "",
+    "network": "mainnet",
+    "chain": "solana:mainnet",
+    "seller": "",
+    "contact": ""
+  }
 }

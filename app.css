@@ -929,3 +929,12 @@ a.lp-more svg { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) {
   .lp-band-track, .lp-scroll svg, .lp-miner-orb, .lp-miner-bar i { animation: none; }
 }
+
+/* ------------------------------------------------------------ buy page */
+
+.buy h3 { font-size: 16px; }
+.buy-qr { width: 196px; height: 196px; flex: none; background: #fff; border-radius: 12px; padding: 6px; }
+.buy-qr svg { width: 100%; height: 100%; display: block; }
+.buy-qr-row { align-items: flex-start; }
+.buy-break { word-break: break-all; }
+#b-wallets img { border-radius: 4px; }
