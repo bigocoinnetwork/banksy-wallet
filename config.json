@@ -22,5 +22,17 @@
     "chain": "solana:mainnet",
     "seller": "",
     "contact": ""
+  },
+  "chat": {
+    "relays": [
+      "wss://nos.lol",
+      "wss://relay.primal.net",
+      "wss://nostr.mom",
+      "wss://offchain.pub"
+    ],
+    "lookup": [
+      "wss://purplepag.es",
+      "wss://relay.snort.social"
+    ]
   }
 }
