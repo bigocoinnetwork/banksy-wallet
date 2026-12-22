@@ -1041,3 +1041,13 @@ a.lp-more svg { transform: rotate(90deg); }
   .msg { max-width: 90%; }
 }
 .chat-hint { margin-top: 8px; }
+
+/* BNY Collection (#/collection) */
+.col-cover { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 1; margin: 4px auto 20px; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--ink); }
+.col-price { font-size: 22px; }
+.col-progress { height: 10px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.col-progress span { display: block; height: 100%; background: var(--red); border-radius: 4px; min-width: 2px; }
+.col-break { word-break: break-all; }
+.col-bal { gap: 8px; align-items: center; }
+.pill.bad { color: var(--red); border-color: var(--red); }
+.col-piece { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; border-radius: var(--radius-sm); }
