@@ -1,18 +1,18 @@
 {
   "version": "0.1.0",
-  "default": "testnet",
+  "default": "mainnet",
   "networks": [
     {
       "id": "testnet",
       "label": "Testnet",
-      "description": "Test BNY with no value. For trying everything safely.",
-      "node": "https://banksyd-production.up.railway.app"
+      "description": "Test BNY with no value. Needs your own testnet node.",
+      "node": ""
     },
     {
       "id": "mainnet",
       "label": "Mainnet",
-      "description": "Real BNY. Use it after the public launch.",
-      "node": ""
+      "description": "Real BNY.",
+      "node": "https://banksyd-production.up.railway.app"
     }
   ],
   "desktopDownload": "https://github.com/bigocoinnetwork/banksy-wallet/releases/latest/download/Banksy-Wallet-Setup.exe"
