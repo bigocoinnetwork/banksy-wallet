@@ -1,0 +1,136 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Banksy testnet node for the web wallet: one Ubuntu 24.04 VM (Azure free account sizes), HTTPS on its Azure DNS name, P2P port open, no SSH port open. The VM runs node/setup.sh from bigocoinnetwork/banksy-wallet at first boot."
+  },
+  "parameters": {
+    "vmSize": {
+      "type": "string",
+      "defaultValue": "Standard_B2ats_v2",
+      "allowedValues": ["Standard_B2ats_v2", "Standard_B1s"],
+      "metadata": { "description": "Free account sizes (750 hours a month each for 12 months): B2ats v2 (2 vCPU AMD, 1 GiB) or B1s (1 vCPU, 1 GiB)." }
+    },
+    "adminUsername": {
+      "type": "string",
+      "defaultValue": "banksy",
+      "metadata": { "description": "Login name on the server (only for Azure's Run command and serial console; no SSH port is opened)." }
+    },
+    "adminPassword": {
+      "type": "securestring",
+      "minLength": 12,
+      "metadata": { "description": "Password for that login: 12 or more characters with lower case, upper case, a digit and a symbol. Keep it to yourself." }
+    }
+  },
+  "variables": {
+    "location": "[resourceGroup().location]",
+    "name": "banksy-node",
+    "dnsLabel": "[concat('banksy-', take(uniqueString(resourceGroup().id), 10))]",
+    "fqdn": "[concat(variables('dnsLabel'), '.', toLower(variables('location')), '.cloudapp.azure.com')]",
+    "initScript": "[concat('#!/bin/bash\n', 'curl -fsSL --retry 5 -o /root/banksy-setup.sh https://raw.githubusercontent.com/bigocoinnetwork/banksy-wallet/main/node/setup.sh\n', 'bash /root/banksy-setup.sh --domain ', variables('fqdn'), ' --site https://bigocoinnetwork.github.io --network testnet > /var/log/banksy-setup.log 2>&1\n')]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-09-01",
+      "name": "[concat(variables('name'), '-nsg')]",
+      "location": "[variables('location')]",
+      "properties": {
+        "securityRules": [
+          { "name": "http", "properties": { "priority": 1000, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "*", "sourcePortRange": "*", "destinationAddressPrefix": "*", "destinationPortRange": "80" } },
+          { "name": "https", "properties": { "priority": 1010, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "*", "sourcePortRange": "*", "destinationAddressPrefix": "*", "destinationPortRange": "443" } },
+          { "name": "banksy-p2p-testnet", "properties": { "priority": 1020, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "*", "sourcePortRange": "*", "destinationAddressPrefix": "*", "destinationPortRange": "31080" } }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-09-01",
+      "name": "[concat(variables('name'), '-vnet')]",
+      "location": "[variables('location')]",
+      "dependsOn": [ "[resourceId('Microsoft.Network/networkSecurityGroups', concat(variables('name'), '-nsg'))]" ],
+      "properties": {
+        "addressSpace": { "addressPrefixes": [ "10.80.0.0/16" ] },
+        "subnets": [
+          {
+            "name": "default",
+            "properties": {
+              "addressPrefix": "10.80.0.0/24",
+              "networkSecurityGroup": { "id": "[resourceId('Microsoft.Network/networkSecurityGroups', concat(variables('name'), '-nsg'))]" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-09-01",
+      "name": "[concat(variables('name'), '-ip')]",
+      "location": "[variables('location')]",
+      "sku": { "name": "Standard" },
+      "properties": {
+        "publicIPAllocationMethod": "Static",
+        "publicIPAddressVersion": "IPv4",
+        "dnsSettings": { "domainNameLabel": "[variables('dnsLabel')]" }
+      }
+    },
+    {
+      "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2023-09-01",
+      "name": "[concat(variables('name'), '-nic')]",
+      "location": "[variables('location')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', concat(variables('name'), '-vnet'))]",
+        "[resourceId('Microsoft.Network/publicIPAddresses', concat(variables('name'), '-ip'))]"
+      ],
+      "properties": {
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAllocationMethod": "Dynamic",
+              "subnet": { "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', concat(variables('name'), '-vnet'), 'default')]" },
+              "publicIPAddress": { "id": "[resourceId('Microsoft.Network/publicIPAddresses', concat(variables('name'), '-ip'))]" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
+      "name": "[variables('name')]",
+      "location": "[variables('location')]",
+      "dependsOn": [ "[resourceId('Microsoft.Network/networkInterfaces', concat(variables('name'), '-nic'))]" ],
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('vmSize')]" },
+        "storageProfile": {
+          "imageReference": { "publisher": "Canonical", "offer": "ubuntu-24_04-lts", "sku": "server", "version": "latest" },
+          "osDisk": {
+            "name": "[concat(variables('name'), '-osdisk')]",
+            "createOption": "FromImage",
+            "diskSizeGB": 64,
+            "managedDisk": { "storageAccountType": "Premium_LRS" },
+            "deleteOption": "Delete"
+          }
+        },
+        "osProfile": {
+          "computerName": "[variables('name')]",
+          "adminUsername": "[parameters('adminUsername')]",
+          "adminPassword": "[parameters('adminPassword')]",
+          "customData": "[base64(variables('initScript'))]",
+          "linuxConfiguration": { "disablePasswordAuthentication": false, "provisionVMAgent": true }
+        },
+        "networkProfile": {
+          "networkInterfaces": [ { "id": "[resourceId('Microsoft.Network/networkInterfaces', concat(variables('name'), '-nic'))]", "properties": { "deleteOption": "Delete" } } ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "nodeAddressForTheWebsite": { "type": "string", "value": "[concat('https://', variables('fqdn'))]" },
+    "checkItWorks": { "type": "string", "value": "[concat('https://', variables('fqdn'), '/get_info')]" },
+    "peerForTheWindowsApp": { "type": "string", "value": "[concat(variables('fqdn'), ':31080')]" },
+    "publicIP": { "type": "string", "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', concat(variables('name'), '-ip')), '2023-09-01').ipAddress]" }
+  }
+}
