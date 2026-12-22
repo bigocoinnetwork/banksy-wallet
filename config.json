@@ -6,7 +6,7 @@
       "id": "testnet",
       "label": "Testnet",
       "description": "Test BNY with no value. For trying everything safely.",
-      "node": ""
+      "node": "https://banksyd-production.up.railway.app"
     },
     {
       "id": "mainnet",
