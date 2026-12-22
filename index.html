@@ -2,12 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; manifest-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Banksy Wallet</title>
-  <meta name="description" content="Banksy Wallet: a private BNY wallet that runs in your browser. Your keys stay on your device.">
+  <title>Banksy (BNY): private money, yours</title>
+  <meta name="description" content="Banksy (BNY) is a private coin with its own network. Use the wallet in your browser or the Windows app with a built-in miner. Your keys stay on your device.">
+  <meta name="theme-color" content="#0e0d0c">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Banksy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Banksy (BNY): private money, yours">
+  <meta property="og:description" content="A private coin with its own network. Wallet in your browser, Windows app with a built-in miner. Your keys stay on your device.">
+  <meta property="og:image" content="https://bigocoinnetwork.github.io/banksy-wallet/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="app.css">
   <script src="guard.js"></script>
   <script src="main.js" defer></script>
