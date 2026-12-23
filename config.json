@@ -38,13 +38,12 @@
   "collection": {
     "chain": "solana:mainnet",
     "rpc": "https://api.mainnet-beta.solana.com",
-    "address": "",
-    "candyMachine": "",
-    "owner": "BDqy1LUfqUcnCPbcaayvHd4mvL2UBAnSVPRYc4dKpChM",
+    "address": "6bVz5aFMm2DMQeD1ceWg3rkcyPurUEByh11D6HBsqnnc",
+    "signer": "https://bny-sale-signer-production.up.railway.app",
+    "owner": "BEetxiTqzYa67AmPrHfeM41S26bL3QpSxZEe4RXxZGfQ",
     "eurc": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
     "size": 100000,
     "price": 210,
-    "drops": [],
     "cover": "",
     "seller": "",
     "contact": ""
